@@ -66,6 +66,7 @@ class GameOutput(BaseModel):
     context_summary: Dict[str, Any] = Field(default_factory=dict)
     timestamp: float = Field(default=0.0)
     tool_results: List[str] = Field(default_factory=list, description="Mechanics summary lines (dice, damage, stats)")
+    Extra_desc: Dict[str, Any] = Field(default_factory=dict, description="Structured extra info; style 'matrix' renders as a table in the web UI")
     game_over: bool = Field(default=False, description="True when the player is dead: state is final, client should close the game")
 
 
@@ -196,5 +197,6 @@ class DecisionReport(BaseModel):
     needs_image: bool = Field(default=False)
     needs_redescribe: bool = Field(default=False)
     search_query: str = Field(default="")
+    query_target: str = Field(default="", description="inventory|search_inventory|trade_value|resources|dangers|mates_mobs|stats|dig_in|dig_up")
     confidence: float = Field(default=0.0, ge=0.0, le=1.0)
     reason: str = Field(default="")

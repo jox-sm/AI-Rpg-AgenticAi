@@ -50,6 +50,7 @@ async def adjudicate_trick(prompt: str, stats: Any, skills: Any, inventory: Any,
             },
             temperature=0.2,
             timeout=FLEE_TIMEOUT_SECONDS,
+            slot="jev",
         )
         stat = str(parsed.get("stat", "agility") or "agility").lower()
         try:

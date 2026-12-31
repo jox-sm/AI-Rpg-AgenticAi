@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+    "sha256": "55ef84d54b23f952e92950cf54b1697cb58eecb263d6ae2f17cca5efd33ba532",
+    "bytes": 8973
+  },
+  "artifact": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+    "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+    "bytes": 981154
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"builds sibling - AI_SERVER_URL\" overlaps component \"deploy\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [460, 96, 154, 14]\n  component \"deploy\" rect: [416, 48, 229, 72]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "id": "deploy-web",
+        "from": "deploy",
+        "to": "web-client",
+        "path": "/connections/2"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 459.5,
+          "y": 96,
+          "width": 154,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "deploy",
+          "type": "cloud",
+          "label": "Docker Compose",
+          "x": 415.5,
+          "y": 48,
+          "width": 229,
+          "height": 72
+        }
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-2\\rpg-ai-server-full.finalize.json",
+    "summaryReceipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-2\\rpg-ai-server-full.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T08:21:16.553Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2085,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

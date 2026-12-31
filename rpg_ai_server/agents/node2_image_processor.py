@@ -77,6 +77,7 @@ async def node2_image_processor(state: GameState) -> Dict[str, Any]:
                 response_format={"type": "json_object"},
                 temperature=0.1,
                 max_tokens=8192,
+                slot="image",
             )
 
             raw_content = result["choices"][0]["message"]["content"]

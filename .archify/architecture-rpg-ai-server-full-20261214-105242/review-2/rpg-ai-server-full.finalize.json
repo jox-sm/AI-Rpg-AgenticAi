@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-14T09:05:55.059Z",
+  "specification": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+    "sha256": "55ef84d54b23f952e92950cf54b1697cb58eecb263d6ae2f17cca5efd33ba532",
+    "bytes": 8973
+  },
+  "artifact": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+    "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+    "bytes": 981154
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\AI agent\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "c1fe6056-bcae-475f-a269-782f3f15198e",
+        "stage": "render",
+        "type": "architecture",
+        "input": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+        "output": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "error": "Architecture layout validation failed:\n- Label \"builds sibling - AI_SERVER_URL\" overlaps component \"deploy\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [460, 96, 154, 14]\n  component \"deploy\" rect: [416, 48, 229, 72]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+        "diagnostics": [
+          {
+            "code": "architecture/connection-label-overlap",
+            "severity": "error",
+            "message": "Label \"builds sibling - AI_SERVER_URL\" overlaps component \"deploy\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [460, 96, 154, 14]\n  component \"deploy\" rect: [416, 48, 229, 72]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+            "subject": {
+              "diagramType": "architecture",
+              "collection": "connections",
+              "index": 2,
+              "id": "deploy-web",
+              "from": "deploy",
+              "to": "web-client",
+              "path": "/connections/2"
+            },
+            "evidence": {
+              "labelRect": {
+                "x": 459.5,
+                "y": 96,
+                "width": 154,
+                "height": 14
+              },
+              "obstacle": {
+                "id": "deploy",
+                "type": "cloud",
+                "label": "Docker Compose",
+                "x": 415.5,
+                "y": 48,
+                "width": 229,
+                "height": 72
+              }
+            },
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "architecture/connection-label-overlap",
+      "severity": "error",
+      "message": "Label \"builds sibling - AI_SERVER_URL\" overlaps component \"deploy\". Adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [460, 96, 154, 14]\n  component \"deploy\" rect: [416, 48, 229, 72]\n  Suggested fix: move the label to an open area with labelAt and revalidate, shorten the label, move the component, or enlarge meta.viewBox",
+      "subject": {
+        "diagramType": "architecture",
+        "collection": "connections",
+        "index": 2,
+        "id": "deploy-web",
+        "from": "deploy",
+        "to": "web-client",
+        "path": "/connections/2"
+      },
+      "evidence": {
+        "labelRect": {
+          "x": 459.5,
+          "y": 96,
+          "width": 154,
+          "height": 14
+        },
+        "obstacle": {
+          "id": "deploy",
+          "type": "cloud",
+          "label": "Docker Compose",
+          "x": 415.5,
+          "y": 48,
+          "width": 229,
+          "height": 72
+        }
+      },
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-2\\rpg-ai-server-full.finalize.json",
+    "summaryReceipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-2\\rpg-ai-server-full.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-14T09:05:57.144Z",
+  "durationMs": 2085,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T08:21:16.553Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

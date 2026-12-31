@@ -25,6 +25,9 @@ services:
     env_file:
       - rpg_ai_server/.env
       # - rpg_ai_server/.env.search   # UPSTASH_SEARCH_REST_URL / UPSTASH_SEARCH_REST_TOKEN
+    # Live-mount source so local edits run without an image rebuild (deps are baked in).
+    volumes:
+      - ./rpg_ai_server:/app/rpg_ai_server
     ports:
       - "8000:8000"
     restart: unless-stopped

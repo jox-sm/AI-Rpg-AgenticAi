@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "RPG AI Server - Full Architecture (working tree)",
+    "output": ".archify/architecture-rpg-ai-server-full-20261214-105242/rpg-ai-server-full.html",
+    "quality_profile": "showcase",
+    "locale": "en"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "web-client",
+      "type": "external",
+      "label": "Web App (Next.js)",
+      "sublabel": "sibling repo - docker web service"
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI App",
+      "sublabel": "redis_api:app - 29 routes"
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Engine (MultiTaskEngine)",
+      "sublabel": "semaphore 16 - pops input queue"
+    },
+    {
+      "id": "orchestrator",
+      "type": "backend",
+      "label": "Orchestrator",
+      "sublabel": "per-game lock - state merge - save - drain"
+    },
+    {
+      "id": "graph",
+      "type": "backend",
+      "label": "LangGraph (graph_v2)",
+      "sublabel": "ReAct router - budget force-exit to story",
+      "tag": "60s turn timeout"
+    },
+    {
+      "id": "classifier",
+      "type": "backend",
+      "label": "Classifier",
+      "sublabel": "regex fast-path -> LLM -> explore fallback"
+    },
+    {
+      "id": "toolnodes",
+      "type": "backend",
+      "label": "Tool + Story Nodes",
+      "sublabel": "search - image - redescribe - story - pusher"
+    },
+    {
+      "id": "mechanics",
+      "type": "backend",
+      "label": "Mechanics (node4)",
+      "sublabel": "agent tools + fanout dice/damage/stats/skill/inv/json",
+      "tag": "attack/flee skip LLM choice"
+    },
+    {
+      "id": "flee",
+      "type": "backend",
+      "label": "Flee",
+      "sublabel": "JEV trick adjudication -> offline keyword fallback"
+    },
+    {
+      "id": "gameplay-tools",
+      "type": "backend",
+      "label": "Gameplay Tools (scripts/)",
+      "sublabel": "17 dispatched tools - never raises"
+    },
+    {
+      "id": "worldlibs",
+      "type": "backend",
+      "label": "World/XP/Combat Libs (scripts/)",
+      "sublabel": "worldgen - economy - combat - dice facades"
+    },
+    {
+      "id": "llm-primary",
+      "type": "cloud",
+      "label": "OpenRouter (primary LLM)",
+      "sublabel": "httpx chat/completions - 120s"
+    },
+    {
+      "id": "llm-fallback",
+      "type": "cloud",
+      "label": "NVIDIA NIM (LLM fallback)",
+      "sublabel": "one hop - per-slot model remap - key-gated"
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Upstash Redis (REST)",
+      "sublabel": "input/games/output prefixes - Lua + fallbacks",
+      "tag": "no socket - no client retry"
+    },
+    {
+      "id": "searchmem",
+      "type": "cloud",
+      "label": "Upstash Search",
+      "sublabel": "memory drain writes - query path unused",
+      "tag": "503 if unconfigured"
+    },
+    {
+      "id": "itemsdb",
+      "type": "database",
+      "label": "Items DB (local JSON)",
+      "sublabel": "54 files - fuzzy search - mastery.json skipped"
+    },
+    {
+      "id": "websearch",
+      "type": "cloud",
+      "label": "D&D Wikis + DuckDuckGo",
+      "sublabel": "httpx scrape - Scrapy Selector"
+    },
+    {
+      "id": "deploy",
+      "type": "cloud",
+      "label": "Docker Compose",
+      "sublabel": "ai-server + web - live-mounted code",
+      "tag": "no healthcheck"
+    }
+  ],
+  "connections": [
+    {
+      "id": "web-push",
+      "from": "web-client",
+      "to": "fastapi",
+      "label": "POST /queue/push + GET /output poll",
+      "variant": "emphasis"
+    },
+    {
+      "id": "deploy-api",
+      "from": "deploy",
+      "to": "fastapi",
+      "label": "uvicorn api:app :8000"
+    },
+    {
+      "id": "deploy-web",
+      "from": "deploy",
+      "to": "web-client",
+      "label": "builds sibling - AI_SERVER_URL",
+      "variant": "dashed",
+      "labelDy": 32,
+      "labelDx": -120
+    },
+    {
+      "id": "api-redis",
+      "from": "fastapi",
+      "to": "redis",
+      "label": "push + state + lock",
+      "labelDx": -30,
+      "labelDy": 12
+    },
+    {
+      "id": "api-memory",
+      "from": "fastapi",
+      "to": "searchmem",
+      "label": "memory endpoints (503 if unset)",
+      "variant": "dashed"
+    },
+    {
+      "id": "engine-redis",
+      "from": "engine",
+      "to": "redis",
+      "label": "LPOP - delayed 10s/20s -> dead"
+    },
+    {
+      "id": "engine-orch",
+      "from": "engine",
+      "to": "orchestrator",
+      "label": "process_request per turn"
+    },
+    {
+      "id": "orch-graph",
+      "from": "orchestrator",
+      "to": "graph",
+      "label": "ainvoke - lock keeper - graceful story on failure"
+    },
+    {
+      "id": "orch-redis",
+      "from": "orchestrator",
+      "to": "redis",
+      "label": "load/merge/save games state"
+    },
+    {
+      "id": "orch-memory",
+      "from": "orchestrator",
+      "to": "searchmem",
+      "label": "try_drain >=25 turns or major event",
+      "variant": "dashed"
+    },
+    {
+      "id": "graph-classifier",
+      "from": "graph",
+      "to": "classifier",
+      "label": "START entry"
+    },
+    {
+      "id": "graph-tools",
+      "from": "graph",
+      "to": "toolnodes",
+      "label": "route <-> search/image/redescribe"
+    },
+    {
+      "id": "graph-mechanics",
+      "from": "graph",
+      "to": "mechanics",
+      "label": "route -> mechanics"
+    },
+    {
+      "id": "classifier-llm",
+      "from": "classifier",
+      "to": "llm-primary",
+      "label": "chat_json (60s)"
+    },
+    {
+      "id": "tools-llm",
+      "from": "toolnodes",
+      "to": "llm-primary",
+      "label": "chat_completion per node"
+    },
+    {
+      "id": "mechanics-llm",
+      "from": "mechanics",
+      "to": "llm-primary",
+      "label": "tool-choice chat_json (20s)"
+    },
+    {
+      "id": "flee-llm",
+      "from": "flee",
+      "to": "llm-primary",
+      "label": "JEV adjudication (15s)"
+    },
+    {
+      "id": "llm-hop",
+      "from": "llm-primary",
+      "to": "llm-fallback",
+      "label": "1 hop on any error - remap model",
+      "variant": "dashed"
+    },
+    {
+      "id": "tools-web",
+      "from": "toolnodes",
+      "to": "websearch",
+      "label": "wiki -> DDG scrape chain",
+      "variant": "dashed"
+    },
+    {
+      "id": "mechanics-flee",
+      "from": "mechanics",
+      "to": "flee",
+      "label": "flee intent -> resolve_flee"
+    },
+    {
+      "id": "mechanics-tools",
+      "from": "mechanics",
+      "to": "gameplay-tools",
+      "label": "run_tool dispatch"
+    },
+    {
+      "id": "mechanics-world",
+      "from": "mechanics",
+      "to": "worldlibs",
+      "label": "dice - xp/loot - combat"
+    },
+    {
+      "id": "graph-world",
+      "from": "graph",
+      "to": "worldlibs",
+      "label": "node0 worldgen"
+    },
+    {
+      "id": "world-items",
+      "from": "worldlibs",
+      "to": "itemsdb",
+      "label": "fuzzy item lookup"
+    },
+    {
+      "id": "gameplay-items",
+      "from": "gameplay-tools",
+      "to": "itemsdb",
+      "label": "db_item fallback chain"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Main journey & run modes",
+      "items": [
+        "Turn: POST /queue/push -> engine LPOPs -> orchestrator locks games:{uuid}:lock (TTL 30s, refresh 10s) -> LangGraph -> node7 pushes output:{uuid} (TTL 3600s) -> web polls",
+        "Modes: api:app = API + in-process engine - redis_api:app = API only - python -m rpg_ai_server.main = engine only; docker-compose runs both services, code live-mounted, no healthcheck"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Fallbacks everywhere",
+      "items": [
+        "Queue: failure -> delayed 10s -> 20s -> dead-letter ZSet (max 3); lock-miss and poison payloads burn the same budget; mover loop resurrects delayed items every 1s",
+        "LLM: primary OpenRouter, exactly one hop to NVIDIA NIM with per-slot model remap (key-gated, else raise); nodes degrade individually (classifier->explore, story->error text, image->skip grid, skill/inventory fallbacks wipe lists)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Used vs dead - trust the code",
+      "items": [
+        "Live: scripts/gameplay+economy+worldgen+combat+dice via facades (node4 tools, node0, mechanics); items-db 54 JSON files loads in-memory (mastery.json skipped as non-list)",
+        "Dead/unused: langchain + langchain-openai + openai packages never imported; nested requirements.txt stale; mock_chat is a dev harness; GameMemory.query, extract_items, heartbeat have no runtime callers; socket-Redis settings ignored (REST only)"
+      ]
+    }
+  ]
+}

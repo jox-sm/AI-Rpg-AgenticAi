@@ -28,6 +28,7 @@ async def node7_output_pusher(state: GameState, output_cache: OutputCache) -> Di
             story=state.get("story_output", ""),
             context_summary=as_dict(state.get("context_summary")) or {},
             tool_results=list(state.get("tool_results", []) or [])[-3:],
+            Extra_desc=state.get("Extra_desc") or {},
             # Death contract: final state is already saved by the orchestrator;
             # the frontend closes the game when this is True (or equivalently
             # game_data.character_stats.is_dead / game_data.player_dead).

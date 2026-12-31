@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-14T09:06:24.723Z",
+  "specification": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+    "sha256": "942457eb2b628cbfca947d89e16e61bac2b663b429636fe427976639323d4a29",
+    "bytes": 8911
+  },
+  "artifact": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+    "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+    "bytes": 981154
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\AI agent\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "942457eb2b628cbfca947d89e16e61bac2b663b429636fe427976639323d4a29",
+          "bytes": 8911
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2846,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\AI agent\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "fb550a4b-d12a-482f-914a-23d69d5c21c9",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+        "output": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "specification": {
+          "sha256": "942457eb2b628cbfca947d89e16e61bac2b663b429636fe427976639323d4a29",
+          "bytes": 8911
+        },
+        "artifact": {
+          "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+          "bytes": 981154
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 457,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\AI agent\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "artifact": {
+          "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+          "bytes": 981154
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 10,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 8,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.38976572133169,
+            "maxBends": 9,
+            "routesOverSuggestedBends": 6,
+            "maxStretch": 1.612,
+            "routesOverSuggestedStretch": 1,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 25,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "web-push",
+                  "from": "web-client",
+                  "to": "fastapi",
+                  "label": "POST /queue/push + GET /output poll",
+                  "collectionIndex": 0,
+                  "artifactIndex": 1
+                },
+                "right": {
+                  "id": "engine-redis",
+                  "from": "engine",
+                  "to": "redis",
+                  "label": "LPOP - delayed 10s/20s -&gt; dead",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "point": [
+                  1118.55,
+                  270
+                ]
+              },
+              {
+                "left": {
+                  "id": "web-push",
+                  "from": "web-client",
+                  "to": "fastapi",
+                  "label": "POST /queue/push + GET /output poll",
+                  "collectionIndex": 0,
+                  "artifactIndex": 1
+                },
+                "right": {
+                  "id": "orch-memory",
+                  "from": "orchestrator",
+                  "to": "searchmem",
+                  "label": "try_drain &gt;=25 turns or major event",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  1118.55,
+                  305
+                ]
+              },
+              {
+                "left": {
+                  "id": "deploy-api",
+                  "from": "deploy",
+                  "to": "fastapi",
+                  "label": "uvicorn api:app :8000",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "right": {
+                  "id": "orch-memory",
+                  "from": "orchestrator",
+                  "to": "searchmem",
+                  "label": "try_drain &gt;=25 turns or major event",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  1243.5,
+                  305
+                ]
+              },
+              {
+                "left": {
+                  "id": "api-memory",
+                  "from": "fastapi",
+                  "to": "searchmem",
+                  "label": "memory endpoints (503 if unset)",
+                  "collectionIndex": 4,
+                  "artifactIndex": 5
+                },
+                "right": {
+                  "id": "orch-memory",
+                  "from": "orchestrator",
+                  "to": "searchmem",
+                  "label": "try_drain &gt;=25 turns or major event",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  1304,
+                  366
+                ],
+                "sharedNode": "searchmem"
+              },
+              {
+                "left": {
+                  "id": "engine-redis",
+                  "from": "engine",
+                  "to": "redis",
+                  "label": "LPOP - delayed 10s/20s -&gt; dead",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "orch-redis",
+                  "from": "orchestrator",
+                  "to": "redis",
+                  "label": "load/merge/save games state",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "point": [
+                  984,
+                  453
+                ],
+                "sharedNode": "redis"
+              },
+              {
+                "left": {
+                  "id": "engine-redis",
+                  "from": "engine",
+                  "to": "redis",
+                  "label": "LPOP - delayed 10s/20s -&gt; dead",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "orch-memory",
+                  "from": "orchestrator",
+                  "to": "searchmem",
+                  "label": "try_drain &gt;=25 turns or major event",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  1135,
+                  305
+                ]
+              },
+              {
+                "left": {
+                  "id": "engine-redis",
+                  "from": "engine",
+                  "to": "redis",
+                  "label": "LPOP - delayed 10s/20s -&gt; dead",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "graph-world",
+                  "from": "graph",
+                  "to": "worldlibs",
+                  "label": "node0 worldgen",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "point": [
+                  987.5,
+                  453
+                ]
+              },
+              {
+                "left": {
+                  "id": "orch-redis",
+                  "from": "orchestrator",
+                  "to": "redis",
+                  "label": "load/merge/save games state",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "right": {
+                  "id": "orch-memory",
+                  "from": "orchestrator",
+                  "to": "searchmem",
+                  "label": "try_drain &gt;=25 turns or major event",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "point": [
+                  929.5,
+                  305
+                ],
+                "sharedNode": "orchestrator"
+              },
+              {
+                "left": {
+                  "id": "orch-redis",
+                  "from": "orchestrator",
+                  "to": "redis",
+                  "label": "load/merge/save games state",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "right": {
+                  "id": "graph-world",
+                  "from": "graph",
+                  "to": "worldlibs",
+                  "label": "node0 worldgen",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "point": [
+                  984,
+                  352.91699475574165
+                ]
+              },
+              {
+                "left": {
+                  "id": "mechanics-world",
+                  "from": "mechanics",
+                  "to": "worldlibs",
+                  "label": "dice - xp/loot - combat",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "right": {
+                  "id": "gameplay-items",
+                  "from": "gameplay-tools",
+                  "to": "itemsdb",
+                  "label": "db_item fallback chain",
+                  "collectionIndex": 24,
+                  "artifactIndex": 25
+                },
+                "point": [
+                  1122,
+                  672
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "engine-redis",
+                  "from": "engine",
+                  "to": "redis",
+                  "label": "LPOP - delayed 10s/20s -&gt; dead",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "bends": 9,
+                "stretch": 1.612
+              },
+              {
+                "relationship": {
+                  "id": "orch-redis",
+                  "from": "orchestrator",
+                  "to": "redis",
+                  "label": "load/merge/save games state",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "bends": 6,
+                "stretch": 1.233
+              },
+              {
+                "relationship": {
+                  "id": "orch-memory",
+                  "from": "orchestrator",
+                  "to": "searchmem",
+                  "label": "try_drain &gt;=25 turns or major event",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "bends": 3,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "mechanics-llm",
+                  "from": "mechanics",
+                  "to": "llm-primary",
+                  "label": "tool-choice chat_json (20s)",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "bends": 3,
+                "stretch": 1.14,
+                "directCorridorBlockers": [
+                  {
+                    "id": "flee",
+                    "label": "Flee",
+                    "box": [
+                      688,
+                      596,
+                      256,
+                      60
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "mechanics-world",
+                  "from": "mechanics",
+                  "to": "worldlibs",
+                  "label": "dice - xp/loot - combat",
+                  "collectionIndex": 21,
+                  "artifactIndex": 22
+                },
+                "bends": 3,
+                "stretch": 1.062
+              },
+              {
+                "relationship": {
+                  "id": "graph-world",
+                  "from": "graph",
+                  "to": "worldlibs",
+                  "label": "node0 worldgen",
+                  "collectionIndex": 22,
+                  "artifactIndex": 23
+                },
+                "bends": 3,
+                "stretch": 1
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.049,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 980,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 1346,
+            "actualBudgetPx": 1346,
+            "actualReaderWidth": 1376,
+            "desiredReaderWidth": 1609.8701298701299,
+            "viewportCap": 1376,
+            "limit": "viewport-cap",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "mechanics"
+            },
+            "minimumSourceTextPx": 7.7,
+            "minimumProjectedTextPx": 6.38976572133169,
+            "semanticTextCount": 61
+          },
+          "issues": [
+            {
+              "severity": "info",
+              "code": "composition/label-route-ownership",
+              "label": "builds sibling - AI_SERVER_URL",
+              "labelRelationship": {
+                "id": "deploy-web",
+                "from": "deploy",
+                "to": "web-client",
+                "label": "builds sibling - AI_SERVER_URL",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "engine-redis",
+                "from": "engine",
+                "to": "redis",
+                "label": "LPOP - delayed 10s/20s -&gt; dead",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "ownClearance": 43,
+              "otherClearance": 38,
+              "labelRect": {
+                "x": 915,
+                "y": 132,
+                "width": 154,
+                "height": 14
+              },
+              "detail": "Label \"builds sibling - AI_SERVER_URL\" is closer to relationship id \"engine-redis\" (\"engine\" -> \"redis\") than to its own route."
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "fb550a4b-d12a-482f-914a-23d69d5c21c9"
+      }
+    },
+    "browser-check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 5136,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\AI agent\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+        "--json",
+        "--require-provenance",
+        "--out-dir",
+        "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "pass",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "fb550a4b-d12a-482f-914a-23d69d5c21c9",
+        "artifact": {
+          "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+          "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+          "bytes": 981154
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+        },
+        "diagnostics": [],
+        "containment": {
+          "status": "pass",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 955,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 813,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 6.38976572133169,
+              "minimumProjectedNonEdgeTextPx": 6.38976572133169,
+              "minimumProjectedEdgeTextPx": 8.298397040690507,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1118,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 910,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.149321824907522,
+              "minimumProjectedNonEdgeTextPx": 7.149321824907522,
+              "minimumProjectedEdgeTextPx": 9.284833538840937,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1163,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1610,
+              "diagramWidth": 1580,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 955,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.500616522811344,
+              "minimumProjectedNonEdgeTextPx": 7.500616522811344,
+              "minimumProjectedEdgeTextPx": 9.741060419235513,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1841,
+              "diagramWidth": 1791,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1082,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.7,
+              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "pass",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 955,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 813,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 6.38976572133169,
+              "minimumProjectedNonEdgeTextPx": 6.38976572133169,
+              "minimumProjectedEdgeTextPx": 8.298397040690507,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1118,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 910,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.149321824907522,
+              "minimumProjectedNonEdgeTextPx": 7.149321824907522,
+              "minimumProjectedEdgeTextPx": 9.284833538840937,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1163,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1610,
+              "diagramWidth": 1580,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 955,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.500616522811344,
+              "minimumProjectedNonEdgeTextPx": 7.500616522811344,
+              "minimumProjectedEdgeTextPx": 9.741060419235513,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1841,
+              "diagramWidth": 1791,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1082,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.7,
+              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 955,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 813,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 6.38976572133169,
+              "minimumProjectedNonEdgeTextPx": 6.38976572133169,
+              "minimumProjectedEdgeTextPx": 8.298397040690507,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 1118,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 910,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.149321824907522,
+              "minimumProjectedNonEdgeTextPx": 7.149321824907522,
+              "minimumProjectedEdgeTextPx": 9.284833538840937,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 1163,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1610,
+              "diagramWidth": 1580,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 955,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.500616522811344,
+              "minimumProjectedNonEdgeTextPx": 7.500616522811344,
+              "minimumProjectedEdgeTextPx": 9.741060419235513,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 1320,
+              "overflowX": false,
+              "overflowY": false,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "contained",
+              "readerLayout": "adaptive",
+              "readerOverflow": null,
+              "readerFit": "intrinsic-height",
+              "diagramType": "architecture",
+              "qualityProfile": "showcase",
+              "primaryLabelCollisions": [],
+              "primaryLabelCheckStatus": "checked",
+              "ok": true,
+              "readerWidth": 1841,
+              "diagramWidth": 1791,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 1082,
+                "cardsPx": 0,
+                "viewBoxHeight": 980
+              },
+              "viewBoxWidth": 1622,
+              "minimumProjectedNodeTextPx": 7.7,
+              "minimumProjectedNonEdgeTextPx": 7.7,
+              "minimumProjectedEdgeTextPx": 10,
+              "minimumProjectedNodeText": "agent tools + fanout dice/damage/stats/skill/inv/json",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "mechanics"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": true,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "directory": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3",
+          "receipt": "rpg-ai-server-full.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3\\rpg-ai-server-full.finalize.json",
+    "summaryReceipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3\\rpg-ai-server-full.finalize-summary.json",
+    "browserCheckReceipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3\\rpg-ai-server-full.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-14T09:06:34.234Z",
+  "durationMs": 9510,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T08:21:16.553Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

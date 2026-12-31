@@ -2,31 +2,30 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-import httpx
-
 from ..config.settings import settings
 from ..utils.logger import logger
+from .llm_provider import ChatProvider
 
 
 class OpenRouterDirectClient:
     def __init__(self):
-        self.api_key = settings.app.openrouter_api_key
-        self.base_url = settings.app.openrouter_base_url
-        self._http: Optional[httpx.AsyncClient] = None
-
-    async def _get_client(self) -> httpx.AsyncClient:
-        if self._http is None or self._http.is_closed:
-            self._http = httpx.AsyncClient(
-                base_url=self.base_url,
-                timeout=120.0,
-                headers={
-                    "Authorization": f"Bearer {self.api_key}",
-                    "Content-Type": "application/json",
-                    "HTTP-Referer": "https://rpg-ai-server.local",
-                    "X-Title": "RPG AI Server",
-                },
-            )
-        return self._http
+        self.primary = ChatProvider(
+            settings.app.openrouter_api_key,
+            settings.app.openrouter_base_url,
+            "primary",
+        )
+        fb = settings.fallback
+        self.fallback: Optional[ChatProvider] = (
+            ChatProvider(fb.api_key, fb.base_url, "fallback") if fb.enabled else None
+        )
+        self._fallback_models = {
+            "image": fb.image_model,
+            "redescription": fb.redescription_model,
+            "context_injector": fb.context_injector_model,
+            "story": fb.story_model,
+            "classifier": fb.classifier_model,
+            "jev": fb.jev_model,
+        }
 
     async def chat_completion(
         self,
@@ -35,8 +34,8 @@ class OpenRouterDirectClient:
         response_format: Optional[Dict[str, str]] = None,
         temperature: float = 0.0,
         max_tokens: int = 4096,
+        slot: Optional[str] = None,
     ) -> Dict[str, Any]:
-        client = await self._get_client()
         body: Dict[str, Any] = {
             "model": model,
             "messages": messages,
@@ -51,24 +50,19 @@ class OpenRouterDirectClient:
         if "kimi" in model:
             body["chat_template_kwargs"] = {"thinking": False}
 
-        # NOTE: no leading slash — httpx replaces base_url path on absolute paths,
-        # which dropped /api/v1 and caused 404s on every direct call.
-        response = await client.post("chat/completions", json=body)
-        response.raise_for_status()
-        data = response.json()
-        # Flaky free-tier providers sometimes return 200 with no usable choice
-        # (overload envelopes). Fail loudly so node fallbacks trigger.
         try:
-            content = data["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError) as e:
-            raise RuntimeError(f"empty/unparseable LLM envelope: {str(data)[:200]}") from e
-        if not content:
-            raise RuntimeError("empty LLM content")
-        return data
+            return await self.primary.post(body)
+        except Exception as e:
+            if self.fallback is None:
+                raise
+            logger.warning(f"[LLM] primary failed ({e}); switching to fallback provider")
+            fallback_model = self._fallback_models.get(slot or "", model)
+            return await self.fallback.post({**body, "model": fallback_model})
 
-    async def close(self):
-        if self._http and not self._http.is_closed:
-            await self._http.aclose()
+    async def close(self) -> None:
+        await self.primary.close()
+        if self.fallback is not None:
+            await self.fallback.close()
 
 
 _openrouter_client: Optional[OpenRouterDirectClient] = None
@@ -79,6 +73,17 @@ def get_openrouter_direct() -> OpenRouterDirectClient:
     if _openrouter_client is None:
         _openrouter_client = OpenRouterDirectClient()
     return _openrouter_client
+
+
+def _payload_text(payload: Any) -> str:
+    """Render a payload as readable TEXT for the user message (never raw JSON)."""
+    if isinstance(payload, str):
+        return payload
+    if isinstance(payload, dict):
+        return "\n".join(f"{key}: {_payload_text(value)}" for key, value in payload.items())
+    if isinstance(payload, (list, tuple)):
+        return ", ".join(_payload_text(entry) for entry in payload)
+    return str(payload)
 
 
 def _parse_json_content(content: Any) -> Dict[str, Any]:
@@ -93,17 +98,18 @@ def _parse_json_content(content: Any) -> Dict[str, Any]:
 
 
 async def chat_json(model: str, system: str, payload: Any, temperature: float = 0.2,
-                    max_tokens: int = 512, timeout: float = 30.0) -> Dict[str, Any]:
+                    max_tokens: int = 512, timeout: float = 30.0,
+                    slot: Optional[str] = None) -> Dict[str, Any]:
     """One strict-JSON call: envelope quirks, fences and timeouts handled here."""
     import asyncio
-    import json
     client = get_openrouter_direct()
     raw = await asyncio.wait_for(client.chat_completion(
         model=model,
         messages=[{"role": "system", "content": system},
-                  {"role": "user", "content": payload if isinstance(payload, str) else json.dumps(payload)}],
+                  {"role": "user", "content": _payload_text(payload)}],
         response_format={"type": "json_object"},
         temperature=temperature,
         max_tokens=max_tokens,
+        slot=slot,
     ), timeout=timeout)
     return _parse_json_content(raw["choices"][0]["message"]["content"])
