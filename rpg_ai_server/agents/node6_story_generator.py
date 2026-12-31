@@ -9,6 +9,7 @@ from ..utils.logger import logger
 from ..utils.coerce import as_dict, entry_name
 from ..utils.openrouter_client import get_openrouter_direct
 from ..config.settings import settings
+from .query_answer import format_inventory
 
 
 STORY_SYSTEM_PROMPT = """You are the D&D Storyteller, narrating an epic fantasy RPG adventure.
@@ -64,6 +65,16 @@ RESPOND WITH THE NARRATIVE ONLY, NO OUT-OF-CHARACTER TEXT."""
 
 
 async def node6_story_generator(state: GameState) -> Dict[str, Any]:
+    report = as_dict(state.get("decision_report")) or {}
+    if str(report.get("intent", "")).lower() == "query":
+        # Direct information request: answer with data, never spin a 500-word tale.
+        logger.info(f"[Node 6] Direct query answer for UUID {state['uuid']}")
+        direct = str(state.get("direct_answer_text") or "").strip()
+        if not direct:
+            results = [str(t) for t in (state.get("tool_results") or []) if str(t).strip()]
+            direct = results[-1] if results else format_inventory(state.get("inventory") or [])
+        return {"story_output": direct, "processed": True, "direct_answer": True}
+
     logger.info(f"[Node 6] Story generation for UUID {state['uuid']}")
 
     client = get_openrouter_direct()
@@ -141,6 +152,7 @@ async def node6_story_generator(state: GameState) -> Dict[str, Any]:
             ],
             temperature=0.7,
             max_tokens=8192,
+            slot="story",
         )
 
         story = result["choices"][0]["message"]["content"]

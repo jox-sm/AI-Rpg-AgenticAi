@@ -10,7 +10,7 @@ from ..agents.node0_worldgen import node0_worldgen
 from ..agents.node1_web_search import node1_web_search
 from ..agents.node2_image_processor import node2_image_processor
 from ..agents.node3_redescriptor import node3_redescriptor
-from ..agents.node4_parallel import node4_parallel
+from ..agents.node4_agent.agent import node4_agent
 from ..agents.node5_context_injector import node5_context_injector
 from ..agents.node6_story_generator import node6_story_generator
 from ..agents.node7_output_pusher import node7_output_pusher
@@ -105,7 +105,7 @@ async def context_refresh_node(state: GameState) -> Dict[str, Any]:
 
 def build_game_graph_v2(output_cache: OutputCache) -> StateGraph:
     """Re-imagined topology:
-    START → classifier → worldgen → react_router ⇄ {search|image|redescribe} (≤3) → mechanics(fan-out)
+    START → classifier → worldgen → react_router ⇄ {search|image|redescribe} (≤3) → mechanics(bounded tool agent)
       → context_refresh → story → pusher → END. Old builder untouched for compat.
     """
     logger.info("Building game graph v2 (react + atomic N4 + terminators)...")
@@ -116,7 +116,7 @@ def build_game_graph_v2(output_cache: OutputCache) -> StateGraph:
     wf.add_node("search", node1_web_search)
     wf.add_node("image", node2_image_processor)
     wf.add_node("redescribe", node3_redescriptor)
-    wf.add_node("mechanics", node4_parallel)
+    wf.add_node("mechanics", node4_agent)
     wf.add_node("context_refresh", context_refresh_node)
     wf.add_node("summarizer", node5_context_injector)
 

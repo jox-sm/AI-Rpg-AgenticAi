@@ -9,8 +9,8 @@ from ..utils.logger import logger
 from ..utils.openrouter_client import chat_json
 
 CLASSIFIER_SYSTEM = """You are a D&D intent classifier. Output strict JSON only:
-{"intent":"attack|defend|cast|flee|social|explore|craft|rest","target":"","flee_method":"","skill_hint":"","monster_move":"attack|defend|flee|buff|debuff|none","buffs":[],"debuffs":[],"damage_hint":"","needs_search":false,"needs_image":false,"needs_redescribe":false,"search_query":"","confidence":0.0,"reason":""}
-Rules: multi-label allowed via buffs/debuffs. Set needs_search true only for lore/rules outside state. Confidence <0.6 means route to mechanics directly.
+{"intent":"attack|defend|cast|flee|social|explore|craft|rest|query|dig|use","target":"","flee_method":"","skill_hint":"","monster_move":"attack|defend|flee|buff|debuff|none","buffs":[],"debuffs":[],"damage_hint":"","needs_search":false,"needs_image":false,"needs_redescribe":false,"search_query":"","query_target":"","confidence":0.0,"reason":""}
+Rules: multi-label allowed via buffs/debuffs. Set needs_search true only for lore/rules outside state. Confidence <0.6 means route to mechanics directly. Use intent "query" for direct information requests (show inventory, list items, resources nearby, dangers, mates, stats) and set query_target to inventory|search_inventory|trade_value|resources|dangers|mates_mobs|stats. Use "dig" with query_target dig_in|dig_up for digging. Use "use" when an item is consumed or thrown at a target.
 Flee rules: intent "flee" for running away, retreating, escaping. Set flee_method to "run" for a plain sprint or "trick" when the player uses items, terrain, or deception (explosives, sand, smoke, decoys, acrobatics). Set skill_hint to the most relevant skill or item name (acrobatics, athletics, stealth, sleight of hand, survival, explosives, ...), empty if none fits."""
 
 _DETERMINISTIC_LORE_KW = ("dragon", "lich", "beholder", "spell", "rule", "lore", "monster manual", "damage type")
@@ -54,6 +54,9 @@ _FLEE_RE = re.compile(r"\b(flee|escape|retreat|withdraw|disengage|run away|fall 
 _TRICK_KW = ("explosive", "bomb", "dynamite", "sand", "dust", "smoke", "flash", "blind",
              "distract", "decoy", "trick", "throw", "firecracker", "oil", "flour", "pepper")
 
+# Intent routing beyond the combat fast-path is SEMANTIC: the classifier LLM
+# (and the node-4 tool chooser) read the prompt and name the tool. No keyword
+# tables here on purpose.
 
 def _extract_flee_method(prompt: str) -> str:
     return "trick" if any(k in (prompt or "").lower() for k in _TRICK_KW) else "run"
@@ -99,12 +102,18 @@ async def classifier_node(state: GameState) -> Dict[str, Any]:
     try:
         fast = deterministic_pass(prompt, has_images)
         if fast is not None and not fast.get("needs_search"):
-            # Deterministic image/redescribe/attack/flee — no LLM cost
+            # Deterministic query/image/redescribe/attack/flee — no LLM cost
             is_attack = fast.get("intent") == "attack"
             is_flee = fast.get("intent") == "flee"
+            is_query = fast.get("intent") == "query"
+            is_dig = fast.get("intent") == "dig"
+            is_use = fast.get("intent") == "use"
+            intent = ("query" if is_query else ("dig" if is_dig else ("use" if is_use
+                      else ("attack" if is_attack else ("flee" if is_flee else "explore")))))
             report = {
-                "intent": "attack" if is_attack else ("flee" if is_flee else "explore"),
-                "target": str(fast.get("target", "") or "") if is_attack else "",
+                "intent": intent,
+                "target": str(fast.get("target", "") or "") if (is_attack or is_use) else "",
+                "query_target": str(fast.get("query_target", "") or "") if (is_query or is_dig) else "",
                 "flee_method": str(fast.get("flee_method", "") or "") if is_flee else "",
                 "skill_hint": str(fast.get("skill_hint", "") or ""),
                 "monster_move": str(fast.get("monster_move", "defend") or "defend") if (is_attack or is_flee) else "none",
@@ -130,6 +139,7 @@ async def classifier_node(state: GameState) -> Dict[str, Any]:
             payload={"prompt": prompt[:2000], "has_images": has_images},
             temperature=0.0,
             timeout=60.0,
+            slot="classifier",
         )
         report = {
             "intent": str(parsed.get("intent", "explore") or "explore").lower(),
@@ -144,6 +154,7 @@ async def classifier_node(state: GameState) -> Dict[str, Any]:
             "needs_image": bool(parsed.get("needs_image", has_images)),
             "needs_redescribe": bool(parsed.get("needs_redescribe", False)),
             "search_query": str(parsed.get("search_query", "") or prompt[:120]),
+            "query_target": str(parsed.get("query_target", "") or "").lower(),
             "confidence": float(parsed.get("confidence", 0.7) or 0.7),
             "reason": str(parsed.get("reason", "openrouter-llm") or "openrouter-llm"),
         }
@@ -163,7 +174,7 @@ async def classifier_node(state: GameState) -> Dict[str, Any]:
                 "monster_move": "none",
                 "buffs": [], "debuffs": [], "damage_hint": "",
                 "needs_search": False, "needs_image": has_images,
-                "needs_redescribe": False, "search_query": "",
+                "needs_redescribe": False, "search_query": "", "query_target": "",
                 "confidence": 0.0, "reason": f"fallback:{e}",
             },
             "needs_search": False,

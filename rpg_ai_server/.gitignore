@@ -35,3 +35,4 @@ dump.rdb
 # API keys / secrets
 **/secrets/
 **/credentials/
+/.env.nvidia-backup

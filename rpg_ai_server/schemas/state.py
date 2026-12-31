@@ -34,6 +34,8 @@ class GameState(TypedDict, total=False):
     inventory: List[InventoryItem]
     relationships: Annotated[List[Relationship], operator.add]
     story_output: str
+    direct_answer_text: str
+    Extra_desc: Dict[str, Any]
     decision: Optional[NodeDecision]
     needs_search: bool
     needs_image_processing: bool

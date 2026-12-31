@@ -13,6 +13,9 @@ venv/
 .venv/
 env/
 
+# Installed JavaScript dependencies
+node_modules/
+
 # Local runtime state / secrets
 .env
 *.log

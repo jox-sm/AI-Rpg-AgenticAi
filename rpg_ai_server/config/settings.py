@@ -61,6 +61,27 @@ class ModelConfig:
 
 
 @dataclass
+class FallbackConfig:
+    """Secondary LLM endpoint used when the primary provider fails.
+
+    Model slugs are provider-specific, so each slot is remapped on fallback
+    rather than reusing the primary slug.
+    """
+    api_key: Optional[str] = field(default_factory=lambda: os.getenv("FALLBACK_API_KEY", None))
+    base_url: str = field(default_factory=lambda: os.getenv("FALLBACK_BASE_URL", "https://integrate.api.nvidia.com/v1"))
+    image_model: str = field(default_factory=lambda: os.getenv("FALLBACK_IMAGE_MODEL", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"))
+    redescription_model: str = field(default_factory=lambda: os.getenv("FALLBACK_REDESCRIPTION_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"))
+    context_injector_model: str = field(default_factory=lambda: os.getenv("FALLBACK_CONTEXT_INJECTOR_MODEL", "poolside/laguna-xs-2.1"))
+    story_model: str = field(default_factory=lambda: os.getenv("FALLBACK_STORY_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"))
+    classifier_model: str = field(default_factory=lambda: os.getenv("FALLBACK_CLASSIFIER_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
+    jev_model: str = field(default_factory=lambda: os.getenv("FALLBACK_JEV_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.api_key and self.base_url)
+
+
+@dataclass
 class AppConfig:
     max_concurrent_requests: int = field(default_factory=lambda: int(os.getenv("MAX_CONCURRENT_REQUESTS", "16")))
     output_memory_threshold: float = field(default_factory=lambda: float(os.getenv("OUTPUT_MEMORY_THRESHOLD", "90.0")))
@@ -88,6 +109,7 @@ class AppConfig:
 class Settings:
     redis: RedisConfig = field(default_factory=RedisConfig)
     models: ModelConfig = field(default_factory=ModelConfig)
+    fallback: FallbackConfig = field(default_factory=FallbackConfig)
     app: AppConfig = field(default_factory=AppConfig)
     search: SearchConfig = field(default_factory=SearchConfig)
 

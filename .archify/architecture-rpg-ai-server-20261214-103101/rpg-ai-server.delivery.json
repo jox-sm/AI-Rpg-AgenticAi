@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9a3b3bc6-9eb3-4e8a-a42e-e425492b2adf",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-20261214-103101\\candidate.json",
+  "output": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-20261214-103101\\rpg-ai-server.html",
+  "specification": {
+    "sha256": "a2bc4a13f251bd816ea6d3ee5bf582023a0445a3414d39e19c2ae3da93ade4eb",
+    "bytes": 5680
+  },
+  "artifact": {
+    "sha256": "295fee2f60aaa48dd05aaf3ef819cc0fc2a2c0e2b85836646e086c0b6e2be367",
+    "bytes": 958376
+  }
+}

@@ -77,6 +77,7 @@ async def node5_context_injector(state: GameState) -> Dict[str, Any]:
             response_format={"type": "json_object"},
             temperature=0.1,
             max_tokens=2048,
+            slot="context_injector",
         )
 
         raw_content = result["choices"][0]["message"]["content"]

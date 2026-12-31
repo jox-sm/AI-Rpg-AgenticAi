@@ -59,6 +59,7 @@ async def node3_redescriptor(state: GameState) -> Dict[str, Any]:
             response_format={"type": "json_object"},
             temperature=0.2,
             max_tokens=65536,
+            slot="redescription",
         )
 
         raw_content = result["choices"][0]["message"]["content"]

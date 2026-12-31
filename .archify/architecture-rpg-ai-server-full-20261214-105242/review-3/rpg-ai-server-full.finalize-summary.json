@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\candidate.json",
+    "sha256": "942457eb2b628cbfca947d89e16e61bac2b663b429636fe427976639323d4a29",
+    "bytes": 8911
+  },
+  "artifact": {
+    "path": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\rpg-ai-server-full.html",
+    "sha256": "85e9a738b9fa93278a92445505311d95191706322216ca0c68efb9a0641dfbe8",
+    "bytes": 981154
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3\\rpg-ai-server-full.finalize.json",
+    "summaryReceipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3\\rpg-ai-server-full.finalize-summary.json",
+    "browserCheckReceipt": "D:\\AI agent\\.archify\\architecture-rpg-ai-server-full-20261214-105242\\review-3\\rpg-ai-server-full.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-14T08:21:16.553Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 9510,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 10,
+      "routesOverSuggestedBends": 6,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "web-push",
+            "from": "web-client",
+            "to": "fastapi",
+            "label": "POST /queue/push + GET /output poll",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "engine-redis",
+            "from": "engine",
+            "to": "redis",
+            "label": "LPOP - delayed 10s/20s -&gt; dead",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            1118.55,
+            270
+          ]
+        },
+        {
+          "left": {
+            "id": "web-push",
+            "from": "web-client",
+            "to": "fastapi",
+            "label": "POST /queue/push + GET /output poll",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "orch-memory",
+            "from": "orchestrator",
+            "to": "searchmem",
+            "label": "try_drain &gt;=25 turns or major event",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            1118.55,
+            305
+          ]
+        },
+        {
+          "left": {
+            "id": "deploy-api",
+            "from": "deploy",
+            "to": "fastapi",
+            "label": "uvicorn api:app :8000",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "orch-memory",
+            "from": "orchestrator",
+            "to": "searchmem",
+            "label": "try_drain &gt;=25 turns or major event",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            1243.5,
+            305
+          ]
+        },
+        {
+          "left": {
+            "id": "api-memory",
+            "from": "fastapi",
+            "to": "searchmem",
+            "label": "memory endpoints (503 if unset)",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "orch-memory",
+            "from": "orchestrator",
+            "to": "searchmem",
+            "label": "try_drain &gt;=25 turns or major event",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            1304,
+            366
+          ],
+          "sharedNode": "searchmem"
+        },
+        {
+          "left": {
+            "id": "engine-redis",
+            "from": "engine",
+            "to": "redis",
+            "label": "LPOP - delayed 10s/20s -&gt; dead",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "orch-redis",
+            "from": "orchestrator",
+            "to": "redis",
+            "label": "load/merge/save games state",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            984,
+            453
+          ],
+          "sharedNode": "redis"
+        },
+        {
+          "left": {
+            "id": "engine-redis",
+            "from": "engine",
+            "to": "redis",
+            "label": "LPOP - delayed 10s/20s -&gt; dead",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "orch-memory",
+            "from": "orchestrator",
+            "to": "searchmem",
+            "label": "try_drain &gt;=25 turns or major event",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            1135,
+            305
+          ]
+        },
+        {
+          "left": {
+            "id": "engine-redis",
+            "from": "engine",
+            "to": "redis",
+            "label": "LPOP - delayed 10s/20s -&gt; dead",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "graph-world",
+            "from": "graph",
+            "to": "worldlibs",
+            "label": "node0 worldgen",
+            "collectionIndex": 22,
+            "artifactIndex": 23
+          },
+          "point": [
+            987.5,
+            453
+          ]
+        },
+        {
+          "left": {
+            "id": "orch-redis",
+            "from": "orchestrator",
+            "to": "redis",
+            "label": "load/merge/save games state",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "right": {
+            "id": "orch-memory",
+            "from": "orchestrator",
+            "to": "searchmem",
+            "label": "try_drain &gt;=25 turns or major event",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            929.5,
+            305
+          ],
+          "sharedNode": "orchestrator"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "engine-redis",
+            "from": "engine",
+            "to": "redis",
+            "label": "LPOP - delayed 10s/20s -&gt; dead",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 9,
+          "stretch": 1.612
+        },
+        {
+          "relationship": {
+            "id": "orch-redis",
+            "from": "orchestrator",
+            "to": "redis",
+            "label": "load/merge/save games state",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "bends": 6,
+          "stretch": 1.233
+        },
+        {
+          "relationship": {
+            "id": "orch-memory",
+            "from": "orchestrator",
+            "to": "searchmem",
+            "label": "try_drain &gt;=25 turns or major event",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "mechanics-llm",
+            "from": "mechanics",
+            "to": "llm-primary",
+            "label": "tool-choice chat_json (20s)",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "bends": 3,
+          "stretch": 1.14,
+          "directCorridorBlockers": [
+            {
+              "id": "flee",
+              "label": "Flee",
+              "box": [
+                688,
+                596,
+                256,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "mechanics-world",
+            "from": "mechanics",
+            "to": "worldlibs",
+            "label": "dice - xp/loot - combat",
+            "collectionIndex": 21,
+            "artifactIndex": 22
+          },
+          "bends": 3,
+          "stretch": 1.062
+        },
+        {
+          "relationship": {
+            "id": "graph-world",
+            "from": "graph",
+            "to": "worldlibs",
+            "label": "node0 worldgen",
+            "collectionIndex": 22,
+            "artifactIndex": 23
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": true
+    },
+    "hints": [
+      "web-client → fastapi crosses engine → redis: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "web-client → fastapi crosses orchestrator → searchmem: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "deploy → fastapi crosses orchestrator → searchmem: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "fastapi → searchmem and orchestrator → searchmem cross next to searchmem: move node fastapi or orchestrator so the two reach searchmem from different sides (for example one level with it, one directly above or below it).",
+      "engine → redis and orchestrator → redis cross next to redis: move node engine or orchestrator so the two reach redis from different sides (for example one level with it, one directly above or below it).",
+      "engine → redis crosses orchestrator → searchmem: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "engine → redis crosses graph → worldlibs: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "orchestrator → redis and orchestrator → searchmem cross next to orchestrator: move node redis or searchmem so the two reach orchestrator from different sides (for example one level with it, one directly above or below it)."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

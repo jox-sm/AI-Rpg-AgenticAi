@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "RPG AI Server — System Architecture",
+    "output": ".archify/architecture-rpg-ai-server-20261214-103101/rpg-ai-server.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/jox-sm/AI-Rpg-AgenticAi.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "5ec4045c5be4e3b08441ce7440f2b80db452e0ac"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "web-client",
+      "type": "external",
+      "label": "Web App (Next.js)",
+      "sublabel": "via Clerk-gated relay",
+      "sources": [
+        { "path": "rpg_ai_server/redis_api.py", "line": 156, "end_line": 164 }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "type": "backend",
+      "label": "FastAPI App",
+      "sublabel": "redis_api:app · api:app adds engine",
+      "sources": [
+        { "path": "rpg_ai_server/api.py", "line": 22, "end_line": 27 },
+        { "path": "rpg_ai_server/api.py", "line": 33, "end_line": 40 }
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Engine",
+      "sublabel": "MultiTaskEngine · in-process or standalone",
+      "tag": "LangGraph StateGraph",
+      "sources": [
+        { "path": "rpg_ai_server/engine/bootstrap.py", "line": 38, "end_line": 49 },
+        { "path": "rpg_ai_server/engine/multi_tasker.py", "line": 33, "end_line": 39 }
+      ]
+    },
+    {
+      "id": "nodes",
+      "type": "backend",
+      "label": "Graph Nodes",
+      "sublabel": "classifier → node0..node7 · ReAct router",
+      "sources": [
+        { "path": "rpg_ai_server/engine/graph_v2.py", "line": 8, "end_line": 16 },
+        { "path": "rpg_ai_server/engine/graph_v2.py", "line": 37, "end_line": 42 }
+      ]
+    },
+    {
+      "id": "llm",
+      "type": "cloud",
+      "label": "OpenRouter",
+      "sublabel": "chat_completion · JSON mode",
+      "sources": [
+        { "path": "rpg_ai_server/utils/openrouter_client.py", "line": 11, "end_line": 28 },
+        { "path": "rpg_ai_server/utils/openrouter_client.py", "line": 31, "end_line": 38 }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Upstash Redis",
+      "sublabel": "input · games · output clients",
+      "tag": "queue · state · output",
+      "sources": [
+        { "path": "rpg_ai_server/engine/bootstrap.py", "line": 29, "end_line": 36 },
+        { "path": "rpg_ai_server/redis/queue.py", "line": 64, "end_line": 72 }
+      ]
+    },
+    {
+      "id": "searchmem",
+      "type": "cloud",
+      "label": "Upstash Search",
+      "sublabel": "game memory · optional (503 if unset)",
+      "sources": [
+        { "path": "rpg_ai_server/redis_api.py", "line": 78, "end_line": 97 },
+        { "path": "rpg_ai_server/engine/bootstrap.py", "line": 59, "end_line": 62 }
+      ]
+    },
+    {
+      "id": "itemsdb",
+      "type": "database",
+      "label": "Items DB",
+      "sublabel": "local items-db/*.json · in-memory",
+      "sources": [
+        { "path": "rpg_ai_server/utils/items_db.py", "line": 65, "end_line": 75 },
+        { "path": "rpg_ai_server/utils/items_db.py", "line": 87, "end_line": 92 }
+      ]
+    },
+    {
+      "id": "websearch",
+      "type": "cloud",
+      "label": "DuckDuckGo + D&D Wikis",
+      "sublabel": "lore scrape · httpx + Scrapy",
+      "sources": [
+        { "path": "rpg_ai_server/agents/node1_web_search.py", "line": 113, "end_line": 118 },
+        { "path": "rpg_ai_server/agents/node1_web_search.py", "line": 132, "end_line": 148 }
+      ]
+    }
+  ],
+  "connections": [
+    { "id": "web-push", "from": "web-client", "to": "fastapi", "label": "POST /queue/push · GameRequest", "variant": "emphasis" },
+    { "id": "web-poll", "from": "web-client", "to": "fastapi", "label": "GET /output/{uuid} poll", "variant": "dashed" },
+    { "id": "api-redis", "from": "fastapi", "to": "redis", "label": "push turn · state reads/writes" },
+    { "id": "api-memory", "from": "fastapi", "to": "searchmem", "label": "memory query/upsert/export", "variant": "dashed" },
+    { "id": "engine-redis", "from": "engine", "to": "redis", "label": "pop input queue · delayed/dead retry" },
+    { "id": "engine-nodes", "from": "engine", "to": "nodes", "label": "run graph per turn" },
+    { "id": "nodes-llm", "from": "nodes", "to": "llm", "label": "chat_completion (text/JSON)" },
+    { "id": "nodes-web", "from": "nodes", "to": "websearch", "label": "lore search when routed", "variant": "dashed" },
+    { "id": "nodes-items", "from": "nodes", "to": "itemsdb", "label": "item/mechanics lookup" },
+    { "id": "nodes-redis", "from": "nodes", "to": "redis", "label": "push output via node7" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Main journey",
+      "items": [
+        "Turn: web pushes a GameRequest, the engine pops it, LangGraph nodes run, output is pushed back for polling",
+        "ReAct router picks search/image/redescribe/mechanics per pass; budget caps force story generation"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Data & queues",
+      "items": [
+        "Redis trio: input queue (delayed + dead-letter retry), games state/counters/locks, output cache",
+        "Upstash Search memory is optional: memory endpoints return 503 until configured; gameplay skips enrichment"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Integrations",
+      "items": [
+        "One LLM client at HEAD (OpenRouterDirectClient): text + JSON completions, 120s timeout",
+        "Lore search scrapes D&D wikis first, DuckDuckGo HTML fallback; only squeezed plain text leaves the node"
+      ]
+    }
+  ]
+}

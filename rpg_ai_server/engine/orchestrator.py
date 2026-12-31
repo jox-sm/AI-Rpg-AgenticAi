@@ -68,7 +68,8 @@ class GameOrchestrator:
                 # Only long-lived fields come from persisted state; fresh request
                 # fields (prompt/images/budget/turn/flags) always win.
                 for k in ("character_stats", "skills", "inventory", "relationships",
-                          "game_data", "context", "chat_log", "context_summary", "decision"):
+                          "game_data", "context", "chat_log", "context_summary", "decision",
+                          "direct_answer_text", "Extra_desc"):
                     if k in existing:
                         initial_state[k] = existing[k]
                 self._hydrate_models(initial_state)
@@ -108,11 +109,13 @@ class GameOrchestrator:
                      "relationships": model_list(result.get("relationships")),
                      "context_summary": result.get("context_summary"),
                      "decision": result.get("decision"),
+                     "direct_answer_text": result.get("direct_answer_text", ""),
+                     "Extra_desc": result.get("Extra_desc") or {},
                      "chat_log": initial_state.get("chat_log"),
                      "context": result.get("context", "")},
                     ["game_data", "story", "character_stats", "inventory", "skills",
                      "relationships", "context_summary", "decision",
-                     "chat_log", "context"],
+                     "direct_answer_text", "Extra_desc", "chat_log", "context"],
                 )
                 await self.game_state_mgr.try_drain(request.uuid, story)
                 logger.info(f"Request {request.uuid} completed successfully")
